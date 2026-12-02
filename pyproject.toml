@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "datapeek"
+version = "0.1.0"
+description = "Instant data profiling and data-quality checks for CSV files."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Ishwar" }]
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.0"]
+keywords = ["data", "data-quality", "eda", "profiling", "pandas", "csv", "machine-learning"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+datapeek = "datapeek.cli:main"
+
+[tool.setuptools]
+packages = ["datapeek"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
